@@ -22,6 +22,8 @@ export const config = {
     model: process.env.SYNTHESIS_MODEL || 'claude-3.5-sonnet',
     temperature: parseFloat(process.env.SYNTHESIS_TEMPERATURE || '0.3'),
     maxTokens: parseInt(process.env.SYNTHESIS_MAX_TOKENS || '1500', 10),
+    baseURL: process.env.SYNTHESIS_BASE_URL || 'https://openrouter.ai/api/v1',
+    apiKey: process.env.SYNTHESIS_API_KEY || process.env.OPENROUTER_API_KEY || '',
   },
 
   // Vector search configuration
@@ -34,8 +36,8 @@ export const config = {
 export function validateConfig(): string[] {
   const errors: string[] = [];
 
-  if (!config.openrouter.apiKey) {
-    errors.push('OPENROUTER_API_KEY is required for synthesis');
+  if (!config.synthesis.apiKey) {
+    errors.push('SYNTHESIS_API_KEY or OPENROUTER_API_KEY is required');
   }
 
   if (!config.embedding.model) {

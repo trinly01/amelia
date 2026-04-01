@@ -33,10 +33,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create OpenAI client for synthesis (OpenRouter)
+    // Create OpenAI client for synthesis (OpenRouter or custom endpoint)
     const synthesisClient = new OpenAI({
-      baseURL: config.openrouter.baseURL,
-      apiKey: config.openrouter.apiKey,
+      baseURL: config.synthesis.baseURL,
+      apiKey: config.synthesis.apiKey,
     });
 
     // Create OpenAI client for embeddings (can be local or OpenRouter)

@@ -228,7 +228,7 @@ export default function Home() {
                     <div>
                       <span className="font-medium text-gray-400">{doc.filename}</span>
                       <span className="text-gray-500 text-sm ml-2">
-                        {doc.chunkCount || 0} chunks, {doc.totalPages} pages
+                        {doc.totalPages} pages
                       </span>
                     </div>
                     <button
