@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { Chunk, Citation, LocationInfo } from '../../types';
+import { config } from '../config';
 
 const SYSTEM_PROMPT = `You are an agricultural feedstock intelligence analyst for Sofia, a non-technical sourcing director.
 
@@ -38,7 +39,8 @@ export async function synthesizeAnswer(
   openai: OpenAI,
   question: string,
   chunks: Chunk[],
-  documents: { id: string; filename: string }[]
+  documents: { id: string; filename: string }[],
+  model?: string
 ): Promise<SynthesisResult> {
   // Build context from chunks
   const contextText = chunks
@@ -52,13 +54,13 @@ export async function synthesizeAnswer(
 
   try {
     const completion = await openai.chat.completions.create({
-      model: 'claude-3.5-sonnet',
+      model: model || config.synthesis.model,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: userPrompt },
       ],
-      temperature: 0.3,
-      max_tokens: 1500,
+      temperature: config.synthesis.temperature,
+      max_tokens: config.synthesis.maxTokens,
     });
 
     const response = completion.choices[0]?.message?.content || '';

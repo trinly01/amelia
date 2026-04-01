@@ -5,6 +5,7 @@ import { chunkText } from '../../../lib/text/chunker';
 import { getEmbedding, getBatchEmbeddings } from '../../../lib/ai/embeddings';
 import { addDocument, ensureDataDir } from '../../../lib/storage/documents';
 import OpenAI from 'openai';
+import { config, validateConfig } from '../../../lib/config';
 
 // AI transparency: This endpoint uses OpenRouter's text-embedding-3-large model
 // to convert document chunks into vector embeddings for retrieval.
@@ -15,12 +16,12 @@ export async function POST(request: NextRequest) {
     const formData = await request.formData();
     const files = formData.getAll('files') as File[];
 
-    // Get API key from environment variable (server-side only)
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) {
-      console.error('[Upload] OPENROUTER_API_KEY environment variable is not set');
+    // Validate configuration
+    const errors = validateConfig();
+    if (errors.length > 0) {
+      console.error('[Upload] Configuration errors:', errors);
       return NextResponse.json(
-        { error: 'Server configuration error: API key not set' },
+        { error: 'Server configuration error', details: errors },
         { status: 500 }
       );
     }
@@ -34,10 +35,15 @@ export async function POST(request: NextRequest) {
 
     console.log(`[Upload] Starting upload of ${files.length} file(s)`);
 
-    const openai = new OpenAI({
-      baseURL: 'https://openrouter.ai/api/v1',
-      apiKey,
+    // Create OpenAI client for embeddings (can be local or OpenRouter)
+    const embeddingClient = new OpenAI({
+      baseURL: config.embedding.baseURL,
+      apiKey: config.embedding.apiKey,
     });
+
+    // Get embedding model from config
+    const embeddingModel = config.embedding.model;
+    console.log(`[Upload] Using embedding model: ${embeddingModel} at ${config.embedding.baseURL}`);
 
     await ensureDataDir();
 
@@ -81,7 +87,7 @@ export async function POST(request: NextRequest) {
       // Generate embeddings for all chunks in batch
       console.log(`[Upload] Generating embeddings for ${chunks.length} chunks...`);
       const texts = chunks.map(c => c.text);
-      const embeddings = await getBatchEmbeddings(openai, texts);
+      const embeddings = await getBatchEmbeddings(embeddingClient, texts, embeddingModel);
       console.log(`[Upload] Received ${embeddings.length} embeddings`);
 
       // Assign embeddings to chunks

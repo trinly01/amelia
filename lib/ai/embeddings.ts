@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { createHash } from 'crypto';
+import { config } from '../config';
 
 // Cache for embeddings to avoid re-computation
 const embeddingCache = new Map<string, number[]>();
@@ -7,8 +8,9 @@ const embeddingCache = new Map<string, number[]>();
 export async function getEmbedding(
   openai: OpenAI,
   text: string,
-  model: string = 'text-embedding-3-large'
+  model?: string
 ): Promise<number[]> {
+  const embeddingModel = model || config.embedding.model;
   // Create cache key from text
   const hash = createHash('md5').update(text).digest('hex');
 
@@ -21,7 +23,7 @@ export async function getEmbedding(
   const truncated = text.length > maxChars ? text.slice(0, maxChars) : text;
 
   const response = await openai.embeddings.create({
-    model,
+    model: embeddingModel,
     input: truncated,
   });
 
@@ -34,8 +36,9 @@ export async function getEmbedding(
 export async function getBatchEmbeddings(
   openai: OpenAI,
   texts: string[],
-  model: string = 'text-embedding-3-large'
+  model?: string
 ): Promise<number[][]> {
+  const embeddingModel = model || config.embedding.model;
   // Check cache first
   const results: number[][] = [];
   const toCompute: string[] = [];
@@ -55,7 +58,7 @@ export async function getBatchEmbeddings(
   if (toCompute.length > 0) {
     // OpenAI SDK handles batching automatically
     const responses = await openai.embeddings.create({
-      model,
+      model: embeddingModel,
       input: toCompute,
     });
 
