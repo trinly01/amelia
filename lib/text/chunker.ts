@@ -68,13 +68,18 @@ export function chunkText(
       chunkIdx++;
     }
 
+    // If we've reached the end, break to avoid infinite loop
+    if (end >= text.length) break;
+
     // Move start with overlap
     start = end - overlap;
-    if (start >= text.length) break;
   }
 
   return chunks;
 }
+
+// Cache common words to avoid recreating on each call
+const COMMON_WORDS = new Set(['The', 'And', 'Or', 'But', 'In', 'On', 'At', 'By', 'For', 'From', 'To', 'With', 'This', 'That', 'These', 'Those', 'Such', 'Each', 'All', 'Both', 'Many', 'Some', 'Any', 'No', 'Every', 'Either', 'Neither', 'None', 'Some', 'Most', 'More', 'Less', 'Least', 'Very', 'Too', 'So', 'Also', 'Just', 'Now', 'Then', 'Here', 'There', 'When', 'Where', 'Why', 'How', 'What', 'Which', 'Who', 'Whom', 'Whose', 'Whether', 'While', 'After', 'Before', 'Since', 'Until', 'Because', 'Although', 'Though', 'Even', 'Only', 'Own', 'Same', 'Other', 'Another', 'First', 'Last', 'Long', 'Great', 'Little', 'Good', 'Bad', 'High', 'Low', 'Old', 'New', 'Small', 'Large', 'Big', 'Few', 'Much', 'Many', 'Several']);
 
 // Simple location extraction using regex patterns
 export function extractLocations(text: string): LocationInfo[] {
@@ -107,12 +112,11 @@ export function extractLocations(text: string): LocationInfo[] {
 
   // Pattern 3: Place names (simple: capitalized words, but avoid common words)
   // This is a simplified version - in production would use gazetteer
-  const commonWords = new Set(['The', 'And', 'Or', 'But', 'In', 'On', 'At', 'By', 'For', 'From', 'To', 'With', 'This', 'That', 'These', 'Those', 'Such', 'Each', 'All', 'Both', 'Many', 'Some', 'Any', 'No', 'Every', 'Either', 'Neither', 'None', 'Some', 'Most', 'More', 'Less', 'Least', 'Very', 'Too', 'So', 'Also', 'Just', 'Now', 'Then', 'Here', 'There', 'When', 'Where', 'Why', 'How', 'What', 'Which', 'Who', 'Whom', 'Whose', 'Whether', 'While', 'After', 'Before', 'Since', 'Until', 'Because', 'Although', 'Though', 'Even', 'Only', 'Own', 'Same', 'Other', 'Another', 'First', 'Last', 'Long', 'Great', 'Little', 'Good', 'Bad', 'High', 'Low', 'Old', 'New', 'Small', 'Large', 'Big', 'Few', 'Much', 'Many', 'Several']);
-  const wordPattern = /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)\b/g;
   const seen = new Set<string>();
+  const wordPattern = /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)\b/g;
   while ((match = wordPattern.exec(text)) !== null) {
     const place = match[1];
-    if (!commonWords.has(place) && place.length > 2 && !seen.has(place)) {
+    if (!COMMON_WORDS.has(place) && place.length > 2 && !seen.has(place)) {
       seen.add(place);
       locations.push({
         name: place,
