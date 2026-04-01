@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { loadDocuments, deleteDocument } from '../../../lib/storage/documents';
+import { DocumentSummary } from '../../../types';
 
 // AI transparency: Simple file-based storage, no AI used here.
 
@@ -8,7 +9,7 @@ export async function GET() {
     const documents = await loadDocuments();
 
     // Return simplified document list (without chunks to reduce payload)
-    const simplified = documents.map(doc => ({
+    const simplified: DocumentSummary[] = documents.map(doc => ({
       id: doc.id,
       filename: doc.filename,
       uploadDate: doc.uploadDate,

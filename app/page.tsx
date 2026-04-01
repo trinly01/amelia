@@ -2,14 +2,14 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import dynamic from 'next/dynamic';
-import { Document, QueryResponse, LocationInfo } from '../types';
+import { DocumentSummary, QueryResponse, LocationInfo } from '../types';
 
 // Dynamic import for Leaflet to avoid SSR issues
 const MapView = dynamic(() => import('../components/MapView'), { ssr: false });
 
 export default function Home() {
   const [apiKey, setApiKey] = useState<string>('');
-  const [documents, setDocuments] = useState<Document[]>([]);
+  const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState<QueryResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -204,14 +204,14 @@ export default function Home() {
             {uploading ? (
               <div>
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                <p className="text-gray-600">Processing documents...</p>
+                <p className="text-gray-800">Processing documents...</p>
               </div>
             ) : (
               <>
                 <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
-                <p className="mt-2 text-sm text-gray-600">
+                <p className="mt-2 text-sm text-gray-800">
                   Drop PDF or text files here, or click to select
                 </p>
               </>
@@ -221,19 +221,19 @@ export default function Home() {
           {/* Document List */}
           {documents.length > 0 && (
             <div className="mt-4">
-              <h3 className="font-semibold mb-2">Uploaded Documents</h3>
+              <h3 className="font-semibold mb-2 text-gray-900">Uploaded Documents</h3>
               <ul className="space-y-2">
                 {documents.map(doc => (
                   <li key={doc.id} className="flex items-center justify-between bg-white p-3 rounded border">
                     <div>
-                      <span className="font-medium">{doc.filename}</span>
+                      <span className="font-medium text-gray-400">{doc.filename}</span>
                       <span className="text-gray-500 text-sm ml-2">
-                        {(doc.chunks?.length || 0)} chunks, {doc.totalPages} pages
+                        {doc.chunkCount || 0} chunks, {doc.totalPages} pages
                       </span>
                     </div>
                     <button
                       onClick={() => handleDelete(doc.id)}
-                      className="text-red-600 hover:text-red-800"
+                      className="text-red-700 hover:text-red-900"
                     >
                       Delete
                     </button>
@@ -253,7 +253,7 @@ export default function Home() {
               onChange={e => setQuestion(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask about your sites... (e.g., Which sites have sandy loam soils within 40km of Humberside?)"
-              className="flex-1 border border-gray-400 rounded-lg px-4 py-3 text-lg text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="flex-1 border border-gray-400 rounded-lg px-4 py-3 text-lg text-gray-900 placeholder-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               disabled={loading}
             />
             <button
@@ -299,10 +299,10 @@ export default function Home() {
                   <div className="space-y-3">
                     {answer.citations.map((citation, idx) => (
                       <div key={idx} className="border rounded p-3 bg-gray-50">
-                        <div className="font-medium text-sm text-gray-700">
+                        <div className="font-medium text-sm text-gray-900">
                           {citation.documentName} - Page {citation.page}
                         </div>
-                        <p className="text-sm text-gray-600 mt-1 italic">
+                        <p className="text-sm text-gray-800 mt-1">
                           &quot;{citation.text}&quot;
                         </p>
                       </div>
@@ -320,7 +320,7 @@ export default function Home() {
                   <MapView locations={mapLocations} />
                 </div>
               ) : (
-                <p className="text-gray-500 italic">
+                <p className="text-gray-800">
                   No specific locations identified in the answer.
                 </p>
               )}
@@ -332,7 +332,7 @@ export default function Home() {
         {!answer && !loading && documents.length === 0 && (
           <div className="text-center py-16">
             <h2 className="text-2xl font-semibold mb-4 text-gray-900">Welcome to Amelia Document Intelligence</h2>
-            <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
+            <p className="text-gray-800 mb-8 max-w-2xl mx-auto">
               Upload your site assessment documents, agronomic surveys, and soil reports.
               Then ask natural language questions to get synthesized answers with citations and map visualizations.
             </p>
@@ -350,7 +350,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto py-6 text-center text-gray-500 text-sm">
+      <footer className="mt-auto py-6 text-center text-gray-600 text-sm">
         <p>Amelia Document Intelligence - Built for SAF Feedstock Sourcing</p>
       </footer>
     </div>

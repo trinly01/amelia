@@ -8,6 +8,16 @@ export interface Document {
   chunks: Chunk[];
 }
 
+// Simplified document for list views (without full chunks)
+export interface DocumentSummary {
+  id: string;
+  filename: string;
+  uploadDate: string;
+  fileType: 'pdf' | 'txt';
+  totalPages: number;
+  chunkCount: number;
+}
+
 export interface Chunk {
   id: string;
   documentId: string;
