@@ -151,7 +151,7 @@ export default function Home() {
       {showSettings && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
-            <h2 className="text-xl font-bold mb-4">Settings</h2>
+            <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-gray-900">Settings</h2>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               OpenRouter API Key
             </label>
@@ -163,7 +163,7 @@ export default function Home() {
                 setApiKey(val);
                 localStorage.setItem('openrouter_api_key', val);
               }}
-              className="w-full border rounded px-3 py-2 mb-4"
+              className="w-full border border-gray-400 rounded px-3 py-2 mb-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               placeholder="sk-or-..."
             />
             <button
@@ -253,7 +253,7 @@ export default function Home() {
               onChange={e => setQuestion(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask about your sites... (e.g., Which sites have sandy loam soils within 40km of Humberside?)"
-              className="flex-1 border rounded-lg px-4 py-3 text-lg placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 border border-gray-400 rounded-lg px-4 py-3 text-lg text-gray-900 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               disabled={loading}
             />
             <button
