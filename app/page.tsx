@@ -135,7 +135,7 @@ export default function Home() {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setShowSettings(!showSettings)}
-              className="p-2 text-gray-600 hover:text-gray-900"
+              className="p-2 text-gray-800 hover:text-gray-900"
               title="Settings"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -253,7 +253,7 @@ export default function Home() {
               onChange={e => setQuestion(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask about your sites... (e.g., Which sites have sandy loam soils within 40km of Humberside?)"
-              className="flex-1 border rounded-lg px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 border rounded-lg px-4 py-3 text-lg placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
               disabled={loading}
             />
             <button
@@ -331,14 +331,14 @@ export default function Home() {
         {/* Empty State */}
         {!answer && !loading && documents.length === 0 && (
           <div className="text-center py-16">
-            <h2 className="text-2xl font-semibold mb-4">Welcome to Amelia Document Intelligence</h2>
-            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-900">Welcome to Amelia Document Intelligence</h2>
+            <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
               Upload your site assessment documents, agronomic surveys, and soil reports.
               Then ask natural language questions to get synthesized answers with citations and map visualizations.
             </p>
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 max-w-2xl mx-auto text-left">
-              <h3 className="font-semibold mb-2">Example queries:</h3>
-              <ul className="space-y-2 text-sm text-gray-700">
+              <h3 className="font-semibold mb-2 text-gray-900">Example queries:</h3>
+              <ul className="space-y-2 text-sm text-gray-800">
                 <li>• &quot;Which sites have sandy loam soils?&quot;</li>
                 <li>• &quot;What are the drainage concerns in the Lincolnshire fens?&quot;</li>
                 <li>• &quot;Show me sites within 40km of Humberside refinery&quot;</li>
