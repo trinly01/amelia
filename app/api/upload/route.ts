@@ -14,12 +14,14 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
     const files = formData.getAll('files') as File[];
-    const apiKey = formData.get('apiKey') as string;
 
+    // Get API key from environment variable (server-side only)
+    const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
+      console.error('[Upload] OPENROUTER_API_KEY environment variable is not set');
       return NextResponse.json(
-        { error: 'OpenRouter API key is required' },
-        { status: 401 }
+        { error: 'Server configuration error: API key not set' },
+        { status: 500 }
       );
     }
 
