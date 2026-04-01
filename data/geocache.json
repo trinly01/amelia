@@ -1,4 +1,58 @@
 {
+  "locations": [
+    {
+      "name": "Northern Territory",
+      "source": "Development of a SAF Industry in the Northern Territory (Summary Report)",
+      "coordinates": {
+        "lat": -19.4914,
+        "lng": 132.5506
+      },
+      "country": "Australia",
+      "type": "region"
+    },
+    {
+      "name": "India",
+      "source": "ICAO Feasibility Study on SAF in India",
+      "coordinates": {
+        "lat": 20.5937,
+        "lng": 78.9629
+      },
+      "country": "India",
+      "type": "country"
+    },
+    {
+      "name": "Jordan",
+      "source": "ICAO Feasibility Study on SAF in Jordan",
+      "coordinates": {
+        "lat": 30.5852,
+        "lng": 36.2384
+      },
+      "country": "Jordan",
+      "type": "country"
+    },
+    {
+      "name": "United Kingdom",
+      "source": "UK Census of Agriculture, Horticulture and Labour",
+      "coordinates": {
+        "lat": 55.3781,
+        "lng": -3.436
+      },
+      "country": "United Kingdom",
+      "type": "country"
+    },
+    {
+      "name": "Jersey",
+      "source": "Jersey Soil Classification Report",
+      "coordinates": {
+        "lat": 49.2144,
+        "lng": -2.1313
+      },
+      "country": "Jersey (Channel Islands)",
+      "type": "island"
+    }
+  ],
+  "version": "1.0",
+  "lastUpdated": "2025-06-01T00:00:00.000Z",
   "india": {
     "lat": 22.3511148,
     "lon": 78.6677428
