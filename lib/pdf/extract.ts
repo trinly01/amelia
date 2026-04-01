@@ -1,9 +1,5 @@
-// Polyfill for DOMMatrix in Node.js (required by pdfjs-dist)
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const { DOMMatrix } = require('@shopify/draggable') || { DOMMatrix: class DOMMatrix {} };
-if (typeof global.DOMMatrix === 'undefined') {
-  (global as any).DOMMatrix = DOMMatrix;
-}
+// Set up DOMMatrix polyfill before importing pdfjs-dist
+import './polyfill';
 
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
 import { Document } from '@/types';
